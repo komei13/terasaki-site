@@ -1,0 +1,201 @@
+:root{
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --text:#111111;
+  --muted:rgba(17,17,17,0.68);
+  --line:rgba(17,17,17,0.10);
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:var(--bg); color:var(--text); }
+a{ color:inherit; text-decoration:none; }
+a:hover{ opacity:0.92; }
+strong{ color:#111; }
+
+.container{ max-width:980px; margin:0 auto; padding:0 20px; }
+.muted{ color:var(--muted); }
+
+/* Header */
+.siteHeader{
+  position:sticky; top:0; z-index:10;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.72);
+  border-bottom:1px solid var(--line);
+}
+.navInner{
+  max-width:980px; margin:0 auto; padding:0 20px;
+  height:68px; display:flex; align-items:center; justify-content:space-between;
+}
+.navBrandTop{ font-weight:800; letter-spacing:0.4px; }
+.navBrandSub{ font-size:12px; color:var(--muted); margin-top:2px; }
+.navLinks{ display:flex; gap:14px; font-size:14px; color:var(--muted); }
+.navLinks a{ padding:8px 10px; border-radius:12px; }
+.navLinks a:hover{ background:rgba(0,0,0,0.04); color:var(--text); }
+
+/* 固定背景レイヤー（確実に出る方式） */
+.fixedBg{
+  position: fixed;
+  inset: 0;
+  background-image: url("/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.22;              /* ←薄さはここで調整 */
+  filter: saturate(0.9);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* HERO（背景は fixedBg が担当。ここは文字だけ） */
+.hero{
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 68px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 84px 20px 70px;
+}
+
+/* 文字の読みやすさ用：うっすら白い板 */
+.heroCard{
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 26px 18px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(8px);
+}
+
+.kicker{
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color: rgba(17,17,17,0.62);
+}
+
+.h1{
+  font-size: 46px;
+  line-height: 1.12;
+  margin: 14px 0 12px;
+  letter-spacing: -0.3px;
+}
+
+.lead{
+  font-size:16px;
+  max-width: 820px;
+  margin: 0 auto;
+  color: rgba(17,17,17,0.68);
+  line-height: 1.9;
+}
+
+/* ボタン */
+.heroButtons{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+
+.btn{
+  display:inline-flex; align-items:center;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,0.10);
+  background: rgba(255,255,255,0.85);
+  font-size:14px;
+}
+.btnPrimary{
+  background: rgba(17,17,17,0.92);
+  color: #fff;
+  border-color: rgba(17,17,17,0.92);
+}
+
+.scrollHint{
+  margin-top: 18px;
+  font-size:12px;
+  letter-spacing:2px;
+  color: rgba(17,17,17,0.55);
+}
+
+/* HERO の下（ここからは写真を“消す”＝白背景で上書き） */
+.section{
+  position: relative;
+  z-index: 2;
+  background: #fff; /* ここが白で背景を覆う */
+  padding: 56px 0;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.sectionTitle{
+  font-size: 28px;
+  margin: 0 0 14px;
+  text-align:center;
+}
+
+.sectionText{
+  max-width: 860px;
+  margin: 0 auto;
+  text-align:center;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.grid{
+  max-width:980px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.card{
+  border:1px solid rgba(0,0,0,0.10);
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  min-height: 140px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+.cardTitle{ margin:0 0 8px; font-size:16px; }
+.cardText{ margin:0; font-size:14px; color: var(--muted); line-height:1.7; }
+
+/* Footer */
+.siteFooter{
+  position: relative;
+  z-index: 2;
+  border-top:1px solid rgba(0,0,0,0.10);
+  background:#fff;
+  padding: 20px 0;
+}
+.footerInner{
+  max-width:980px; margin:0 auto; padding:0 20px;
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+
+/* 固定背景 */
+.fixedBg{
+  position: fixed;
+  inset: 0;
+  background: url("/hero.jpg") center/cover no-repeat;
+  opacity: 0.22;          /* 薄さはここ */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ヒーロー文字 */
+.hero{
+  position: relative;
+  z-index: 1;
+}
+
+/* 白背景セクション（写真を消す） */
+.section{
+  position: relative;
+  z-index: 2;
+  background: #fff;
+}
